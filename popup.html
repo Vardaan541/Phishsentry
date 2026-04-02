@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>PhishSentry</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <main class="app">
+      <header class="topbar">
+        <div>
+          <h1>PhishSentry</h1>
+          <p class="subtitle">Real-time phishing defense</p>
+        </div>
+        <label class="switch-wrap" title="Enable protection">
+          <input id="protectionToggle" type="checkbox" checked />
+          <span class="switch-slider"></span>
+        </label>
+      </header>
+
+      <section class="status-card">
+        <div class="status-row">
+          <span id="statusBadge" class="badge safe">Safe</span>
+          <span id="scanState" class="scan-state">Scanning...</span>
+        </div>
+        <div class="score-wrap">
+          <span class="score-label">Risk Score</span>
+          <span id="scoreValue" class="score-value">0%</span>
+        </div>
+        <div class="progress">
+          <div id="progressFill" class="progress-fill"></div>
+        </div>
+        <div id="urlText" class="url-text">Waiting for tab URL...</div>
+      </section>
+
+      <section class="reasons-card">
+        <div class="reason-title unsafe-title">Unsafe Indicators</div>
+        <ul id="unsafeReasonsList" class="reasons-list show"></ul>
+        <div class="reason-title safe-title">Safe Indicators</div>
+        <ul id="safeReasonsList" class="reasons-list show"></ul>
+      </section>
+
+      <section class="reasons-card">
+        <div class="insight-title">PhishSentry Unique Intelligence</div>
+        <ul id="uniqueSignalsList" class="signals-list"></ul>
+      </section>
+
+      <section class="history-card">
+        <div class="history-head">
+          <h2>Recent Scans</h2>
+          <button id="openDashboard" class="ghost-btn" type="button">Dashboard</button>
+        </div>
+        <ul id="historyList" class="history-list"></ul>
+      </section>
+    </main>
+
+    <script src="popup.js"></script>
+  </body>
+</html>

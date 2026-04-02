@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>PhishSentry Dashboard</title>
+    <link rel="stylesheet" href="dashboard.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <header class="hero">
+        <div>
+          <h1>PhishSentry Dashboard</h1>
+          <p>Security intelligence for your recent browsing activity.</p>
+        </div>
+        <div class="actions">
+          <button id="refreshBtn" type="button">Refresh</button>
+          <button id="clearBtn" class="danger" type="button">Clear History</button>
+        </div>
+      </header>
+
+      <section class="stats" id="statsGrid"></section>
+      <section class="table-card">
+        <h2>Scanned URLs</h2>
+        <div id="historyTable" class="history-table"></div>
+      </section>
+    </main>
+
+    <script src="dashboard.js"></script>
+  </body>
+</html>
