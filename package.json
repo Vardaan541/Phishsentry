@@ -1,0 +1,13 @@
+{
+  "name": "phishsentry-extension",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Build tooling for PhishSentry Chrome extension icons",
+  "scripts": {
+    "build:icons": "node scripts/build-icons.js",
+    "package:zip": "powershell -ExecutionPolicy Bypass -File scripts/package-store.ps1"
+  },
+  "devDependencies": {
+    "pngjs": "^7.0.0"
+  }
+}

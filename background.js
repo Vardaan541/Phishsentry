@@ -76,7 +76,8 @@ const TRUSTED_ALLOWLIST = [
   "zoom.us",
   "spotify.com",
   "netflix.com",
-  "hotstar.com"
+  "hotstar.com",
+  "mydeister.com"
 ];
 const POPULAR_SAFE_DOMAINS = new Set([
   "google.com",
@@ -108,7 +109,8 @@ const POPULAR_SAFE_DOMAINS = new Set([
   "bbc.com",
   "nytimes.com",
   "walmart.com",
-  "ebay.com"
+  "ebay.com",
+  "mydeister.com"
 ]);
 
 chrome.runtime.onInstalled.addListener(async () => {
@@ -273,7 +275,7 @@ async function analyzeUrl(rawUrl, protectionEnabled = true, pageSignals = null) 
   const hasLongHexToken = /[a-f0-9]{24,}/i.test(full);
   const manySeparators = (hostnameNoWww.match(/[-_]/g) || []).length >= 2;
   const allowlisted = isAllowlistedHost(hostnameNoWww);
-  const sensitiveLeak = detectSensitiveLeak(url);
+  const sensitiveLeak = detectSensitiveLeak(url, hostnameNoWww);
   const lookalike = detectLookalikeDomain(hostnameNoWww);
   const credentialTrap = detectCredentialTrap({
     usesHttps,
@@ -672,15 +674,19 @@ function getBaseDomain(hostname) {
   return lastTwo;
 }
 
-function detectSensitiveLeak(url) {
+function detectSensitiveLeak(url, hostnameNoWww) {
+  const allowlisted = isAllowlistedHost(hostnameNoWww);
   const sensitiveKeys = [];
   for (const [key, value] of url.searchParams.entries()) {
     const k = key.toLowerCase();
     const v = (value || "").toLowerCase();
-    if (
-      /(password|pass|pwd|token|auth|session|secret|otp|2fa|email|phone|card|cvv|ssn|dob)/i.test(k) ||
-      /(bearer|eyj[a-z0-9_-]{10,}|[a-f0-9]{24,})/i.test(v)
-    ) {
+    const keyLooksSensitive = /(password|pass|pwd|token|auth|session|secret|otp|2fa|email|phone|card|cvv|ssn|dob)/i.test(
+      k
+    );
+    const valueLooksSensitive = /(bearer|eyj[a-z0-9_-]{10,}|[a-f0-9]{24,})/i.test(v);
+    if (keyLooksSensitive) {
+      sensitiveKeys.push(key);
+    } else if (!allowlisted && valueLooksSensitive) {
       sensitiveKeys.push(key);
     }
   }

@@ -46,3 +46,24 @@ PhishSentry is a modern phishing detection Chrome extension that analyzes URLs i
 
 - The model logic is currently a simulated ML score combined with deterministic URL rules.
 - You can replace `simulateMlScore()` in `background.js` with a real model integration later.
+
+## Publish on Chrome Web Store (resume / public install)
+
+1. **Privacy policy (required):** Host `docs/privacy.html` over HTTPS (e.g. GitHub Pages from the `/docs` folder). Use that URL in the store listing.
+2. **Icons:** Run `npm install` then `npm run build:icons` (generates `icons/icon*.png`).
+3. **Store package:** Run `npm run package:zip` to create `PhishSentry-upload.zip` (extension files only, no `node_modules`).
+4. **Developer account:** Register at the [Chrome Web Store Developer Dashboard](https://chrome.google.com/webstore/devconsole), pay the one-time fee, then upload the zip and complete the listing.
+
+Full step-by-step copy, checklist, and listing text: **[CHROME_STORE.md](CHROME_STORE.md)**.
+
+Set `homepage_url` in `manifest.json` to your public GitHub repo URL before publishing.
+
+## Repository layout (publishing)
+
+| Path | Purpose |
+|------|---------|
+| `docs/privacy.html` | Privacy policy page (host for store URL) |
+| `PRIVACY.md` | Same policy in Markdown (for repo readers) |
+| `CHROME_STORE.md` | Store submission checklist |
+| `scripts/build-icons.js` | Generates PNG icons |
+| `scripts/package-store.ps1` | Builds upload zip |

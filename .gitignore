@@ -5,3 +5,9 @@ Desktop.ini
 *.swp
 .vscode/
 .idea/
+
+# Node (icon build)
+node_modules/
+
+# Store upload artifact (regenerate with npm run package:zip)
+PhishSentry-upload.zip
